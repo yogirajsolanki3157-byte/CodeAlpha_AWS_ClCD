@@ -1,0 +1,18 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo Logging in to Amazon ECR
+      - aws ecr get-login-password --region ap-southeast-2 | docker login --username AWS --password-stdin 946993533760.dkr.ecr.ap-southeast-2.amazonaws.com
+
+  build:
+    commands:
+      - echo Building Docker image
+      - docker build -t codealpha-cocd .
+      - docker tag codealpha-cocd:latest 946993533760.dkr.ecr.ap-southeast-2.amazonaws.com/codealpha-cocd:latest
+
+  post_build:
+    commands:
+      - echo Pushing Docker image
+      - docker push 946993533760.dkr.ecr.ap-southeast-2.amazonaws.com/codealpha-cocd:latest
